@@ -46,17 +46,15 @@ Objek aplikasi yang dikembalikan oleh fungsi `next` selanjutnya dapat digunakan 
 
 Fungsi `next` menerima beberapa atribut konfigurasi sebagai berikut.
 
-| Attributes | Type             | Description                                                                                                        |
-| ---------- | ---------------- | ------------------------------------------------------------------------------------------------------------------ |
-| conf       | Object           | Objek konfigurasi yang sama dengan konfigurasi dalam next.config.js. Nilai default-nya adalah {}.                  |
-| dev        | Boolean          | Menentukan apakah Next.js dijalankan dalam mode pengembangan. Nilai default-nya adalah false.                      |
-| dir        | String           | Menentukan lokasi direktori proyek Next.js. Nilai default-nya adalah '.'.                                          |
-| quiet      | Boolean          | Menentukan apakah pesan kesalahan yang berisi informasi server akan disembunyikan. Nilai default-nya adalah false. |
-| hostname   | String           | Menentukan nama host tempat server berjalan.                                                                       |
-| port       | Number           | Menentukan port tempat server berjalan.                                                                            |
-| httpServer | node:http#Server | HTTP Server yang digunakan sebagai tempat Next.js berjalan.                                                        |
-| turbopack  | Boolean          | Mengaktifkan Turbopack. Secara default, Turbopack sudah diaktifkan.                                                |
-| webpack    | Boolean          | Mengaktifkan webpack.                                                                                              |
+- **conf (Object):** Objek konfigurasi yang sama dengan konfigurasi dalam `next.config.js`. Nilai default-nya adalah `{}`.
+- **dev (Boolean):** Menentukan apakah Next.js dijalankan dalam mode pengembangan. Nilai default-nya adalah `false`.
+- **dir (String):** Menentukan lokasi direktori proyek Next.js. Nilai default-nya adalah `'.'`.
+- **quiet (Boolean):** Menentukan apakah pesan kesalahan yang berisi informasi server akan disembunyikan. Nilai default-nya adalah `false`.
+- **hostname (String):** Menentukan nama host tempat server berjalan.
+- **port (Number):** Menentukan port tempat server berjalan.
+- **httpServer (node:http#Server):** HTTP Server yang digunakan sebagai tempat Next.js berjalan.
+- **turbopack (Boolean):** Mengaktifkan Turbopack. Secara default, Turbopack sudah diaktifkan.
+- **webpack (Boolean):** Mengaktifkan webpack.
 
 ## Example
 

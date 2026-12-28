@@ -1,9 +1,9 @@
 ---
-date: 2026-12-27T09:00:00+07:00
+date: 2026-12-27T19:00:00+07:00
 title: Custom Server
-group: 3D
-sorts: 1
-terms: next.js
+group: Next.js
+sorts: 34
+terms: programing
 owner: Rafli Fajri Susanto - 1251170116
 description: Dokumentasi mengenai Custom Server pada Next.js yang membahas pengertian, konfigurasi, cara kerja, serta penerapannya dalam menjalankan server secara khusus sesuai kebutuhan aplikasi.
 ---

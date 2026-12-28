@@ -1,3 +1,13 @@
+---
+date: 2026-12-28T09:00:00+07:00
+title: Environment Variables
+group: Next.js
+sorts: 41
+terms: programming
+owner: Rafli Fajri Susanto - 1251170116
+description: Dokumentasi mengenai penggunaan Environment Variables pada Next.js yang membahas pemuatan variabel lingkungan melalui file .env, penggunaan package @next/env, referensi antarvariabel, pengaturan variabel publik untuk browser, penggunaan variabel saat runtime, pengujian, serta urutan pemuatan dan prioritas environment variables.
+---
+
 ## General
 
 ### 1\. Pengenalan Environment Variables

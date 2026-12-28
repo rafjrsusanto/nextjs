@@ -192,23 +192,23 @@ Catatan: Halaman resmi Deploying to Platforms tidak menyediakan potongan kode pr
 
 ### Code Snippet 1
 
-Tidak tersedia. Dokumentasi tidak menyediakan contoh kode langsung.
+Tidak tersedia. 
 
 ### Code Snippet 2
 
-Tidak tersedia. Dokumentasi tidak menyediakan contoh kode untuk konfigurasi Node.js Server.
+Tidak tersedia. 
 
 ### Code Snippet 3
 
-Tidak tersedia. Dokumentasi tidak menyediakan contoh kode untuk pengaturan streaming.
+Tidak tersedia.
 
 ### Code Snippet 4
 
-Tidak tersedia. Dokumentasi tidak menyediakan contoh kode untuk integrasi CDN.
+Tidak tersedia.
 
 ### Code Snippet 5
 
-Tidak tersedia. Dokumentasi tidak menyediakan contoh kode untuk Deployment Adapter API.
+Tidak tersedia. 
 
 ### Security and Privacy
 

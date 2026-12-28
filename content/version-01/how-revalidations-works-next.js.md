@@ -196,9 +196,27 @@ Kegagalan cache akan mengakibatkan penurunan performa, seperti penyajian konten 
 
 # **Example**
 
-Halaman dokumentasi *How Revalidation Works* tidak menyediakan contoh implementasi kode dalam bentuk *code block*. Pembahasan lebih berfokus pada mekanisme internal revalidasi, pengelolaan cache, sistem tag, serta penerapannya pada berbagai konfigurasi platform.
+Halaman dokumentasi *How Revalidation Works* tidak menyediakan contoh implementasi kode dalam bentuk *code block*. Pembahasan lebih berfokus pada mekanisme internal revalidasi, pengelolaan cache, sistem tag, serta penerapannya pada berbagai konfigurasi platform. Beberapa sintaks API memang disebutkan di dalam penjelasan, tetapi tidak disajikan sebagai contoh implementasi kode tersendiri. Oleh karena itu, bagian ini tidak diisi dengan lima contoh kode buatan agar tetap sesuai dengan sumber dokumentasi resmi.
 
-Beberapa sintaks API memang disebutkan di dalam penjelasan, tetapi tidak disajikan sebagai contoh implementasi kode tersendiri. Oleh karena itu, bagian ini tidak diisi dengan lima contoh kode buatan agar tetap sesuai dengan sumber dokumentasi resmi.
+### Code Snippet 1
+
+Tidak tersedia. 
+
+### Code Snippet 2
+
+Tidak tersedia. 
+
+### Code Snippet 3
+
+Tidak tersedia.
+
+### Code Snippet 4
+
+Tidak tersedia.
+
+### Code Snippet 5
+
+Tidak tersedia.
 
 # **Security and Privacy**
 

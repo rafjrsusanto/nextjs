@@ -1,8 +1,16 @@
-# CUSTOM SERVER – NEXT.JS
+---
+date: 2026-12-27T09:00:00+07:00
+title: Custom Server
+group: 3D
+sorts: 1
+terms: next.js
+owner: Rafli Fajri Susanto - 1251170116
+description: Dokumentasi mengenai Custom Server pada Next.js yang membahas pengertian, konfigurasi, cara kerja, serta penerapannya dalam menjalankan server secara khusus sesuai kebutuhan aplikasi.
+---
 
 ## General
 
-### Pengertian Custom Server
+### Pengertian Cstom Server
 
 Secara default, Next.js telah menyediakan server sendiri yang dapat dijalankan menggunakan perintah `next start`. Apabila sudah memiliki backend yang berjalan, backend tersebut tetap dapat digunakan bersama Next.js. Namun, penggunaan backend yang sudah ada tidak termasuk dalam penggunaan custom server.
 

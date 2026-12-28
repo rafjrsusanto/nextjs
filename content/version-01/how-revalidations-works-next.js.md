@@ -33,9 +33,9 @@ Konsistensi ini diperlukan karena payload RSC digunakan dalam proses navigasi di
 
 Jika cache suatu platform menyajikan HTML dari satu proses rendering dan payload RSC dari proses rendering yang berbeda, pengguna dapat melihat konten lama atau konten yang tidak sesuai ketika melakukan navigasi di sisi klien.
 
-Cara utama untuk mengatasi permasalahan tersebut adalah menyimpan respons HTML dan RSC secara bersamaan dengan TTL (*Time to Live*) serta kebijakan invalidasi yang sama. Selain itu, platform harus mengikuti header `Vary` yang ditetapkan oleh Next.js. Informasi lebih lanjut dapat dilihat pada panduan CDN Caching.
+Cara utama untuk mengatasi permasalahan tersebut adalah menyimpan respons HTML dan RSC secara bersamaan dengan TTL (*Time to Live*) serta kebijakan invalidasi yang sama. Selain itu, platform harus mengikuti header `Vary` yang ditetapkan oleh Next.js.
 
-Permasalahan lain yang berkaitan adalah *cross-deployment skew*. Kondisi ini terjadi ketika proses deployment dilakukan secara bertahap (*rolling deployments*), sehingga klien yang dibuat menggunakan deployment A menerima respons dari server yang menjalankan deployment B.
+Permasalahan lain yang berkaitan adalah *cross-deployment skew*. Kondisi ini terjadi ketika klien yang dibuat menggunakan deployment A menerima respons dari server yang menjalankan deployment B, misalnya ketika proses deployment dilakukan secara bertahap (*rolling deployments*).
 
 Penggunaan `deploymentId` dapat membantu mengatasi permasalahan tersebut. Ketika klien mendeteksi bahwa deployment ID dari server berbeda dengan yang dimilikinya, klien akan menjalankan navigasi penuh (*hard navigation*) untuk mendapatkan konten yang konsisten.
 
@@ -145,22 +145,25 @@ Sistem revalidasi Next.js lebih mengutamakan ketersediaan aplikasi dibandingkan 
 
 Berikut beberapa kondisi yang dapat terjadi:
 
-- **Kegagalan Penulisan Cache (Cache Write Failure)**
+\- **Kegagalan Penulisan Cache (Cache Write Failure)**
 
-  Respons tetap disajikan kepada pengguna karena proses penulisan cache dilakukan secara asinkron. Namun, entri cache akan hilang sehingga permintaan berikutnya memicu proses rendering ulang.
-- **Kegagalan Pembacaan Cache (Cache Read Failure)**
+&#x20; Respons tetap disajikan kepada pengguna karena proses penulisan cache dilakukan secara asinkron. Namun, entri cache akan hilang sehingga permintaan berikutnya memicu proses rendering ulang.
 
-  Cache handler harus menangani kesalahan internal dan mengembalikan `undefined` sebagai penanda bahwa cache tidak ditemukan (*cache miss*). Selanjutnya, route akan dirender ulang di server menggunakan data terbaru.
+\- **Kegagalan Pembacaan Cache (Cache Read Failure)**
 
-  Error yang dilemparkan tidak dianggap sebagai cache miss, melainkan akan diteruskan sebagai kesalahan rendering. Oleh karena itu, cache handler harus selalu mengembalikan `undefined` untuk menandakan bahwa data tidak ditemukan dalam cache.
-- **Ketidaksesuaian Cache HTML dan RSC (HTML/RSC Cache Inconsistency)**
+Cache handler harus menangani kesalahan internal dan mengembalikan `undefined` sebagai penanda bahwa cache tidak ditemukan (*cache miss*). Selanjutnya, route akan dirender ulang di server menggunakan data terbaru.
 
-  Jika CDN menyimpan respons HTML dan RSC dengan TTL atau waktu invalidasi yang berbeda, pengguna dapat melihat konten yang tidak sesuai ketika melakukan navigasi di sisi klien.
+Error yang dilemparkan tidak dianggap sebagai cache miss, melainkan akan diteruskan sebagai kesalahan rendering. Oleh karena itu, cache handler harus selalu mengembalikan `undefined` untuk menandakan bahwa data tidak ditemukan dalam cache.
 
-  Untuk menghindari kondisi tersebut, kedua respons harus disimpan secara bersamaan dan CDN harus mengikuti header `Vary`.
-- **Ketidaksesuaian Antar-Deployment (Cross-Deployment Skew)**
+\- **Ketidaksesuaian Cache HTML dan RSC (HTML/RSC Cache Inconsistency)**
 
-  Ketika deployment dilakukan secara bertahap (*rolling deployments*), konfigurasi `deploymentId` perlu digunakan agar perubahan build ID dapat memicu navigasi penuh dan mengambil konten yang konsisten.
+&#x20; Jika CDN menyimpan respons HTML dan RSC dengan TTL atau waktu invalidasi yang berbeda, pengguna dapat melihat konten yang tidak sesuai ketika melakukan navigasi di sisi klien.
+
+Untuk menghindari kondisi tersebut, kedua respons harus disimpan secara bersamaan dan CDN harus mengikuti header `Vary`.
+
+\- **Ketidaksesuaian Antar-Deployment (Cross-Deployment Skew)**
+
+Ketika deployment dilakukan secara bertahap (*rolling deployments*), konfigurasi `deploymentId` perlu digunakan agar perubahan build ID dapat memicu navigasi penuh dan mengambil konten yang konsisten.
 
 Kegagalan cache akan mengakibatkan penurunan performa, seperti penyajian konten lama atau proses rendering tambahan, bukan menyebabkan aplikasi berhenti berfungsi.
 
@@ -193,57 +196,9 @@ Kegagalan cache akan mengakibatkan penurunan performa, seperti penyajian konten 
 
 # **Example**
 
-**Catatan:** Halaman resmi *How Revalidation Works* tidak menyediakan lima blok kode program yang berdiri sendiri. Dokumentasi hanya mencantumkan beberapa sintaks dan pemanggilan fungsi secara langsung di dalam pembahasan. Oleh karena itu, contoh berikut menggunakan potongan sintaks yang memang tercantum dalam dokumentasi. Penyesuaian menjadi lima contoh penerapan tidak dapat dilakukan secara sepenuhnya sesuai ketentuan tanpa menyusun kode tambahan yang tidak tersedia pada sumber.
+Halaman dokumentasi *How Revalidation Works* tidak menyediakan contoh implementasi kode dalam bentuk *code block*. Pembahasan lebih berfokus pada mekanisme internal revalidasi, pengelolaan cache, sistem tag, serta penerapannya pada berbagai konfigurasi platform.
 
-### **Code Snippet 1**
-
-**Penggunaan Explicit Tag untuk Revalidasi**
-
-Potongan sintaks berikut tercantum secara langsung dalam dokumentasi untuk menunjukkan pemanggilan `revalidateTag()` dengan tag tertentu.
-
-```typescript
-revalidateTag('my-tag', 'max')
-```
-
-### **Code Snippet 2**
-
-**Revalidasi Berdasarkan Jalur Route**
-
-Pemanggilan `revalidatePath()` digunakan untuk membatalkan entri cache yang berkaitan dengan jalur route tertentu.
-
-```typescript
-revalidatePath('/blog/hello')
-```
-
-### **Code Snippet 3**
-
-**Penggunaan Cache Tag**
-
-`cacheTag()` digunakan untuk menentukan explicit tag pada fungsi yang menggunakan direktif `use cache`.
-
-```typescript
-cacheTag()
-```
-
-### **Code Snippet 4**
-
-**Penggunaan Tag pada Fetch**
-
-Dokumentasi menjelaskan bahwa explicit tag juga dapat ditentukan melalui properti `next: { tags: [...] }` pada pemanggilan `fetch`.
-
-```typescript
-next: { tags: [...] }
-```
-
-### **Code Snippet 5**
-
-**Pembaruan Status Tag pada Cache Handler**
-
-`updateTags()` merupakan fungsi yang dipanggil ketika `revalidateTag()` dijalankan untuk menyimpan peristiwa invalidasi ke penyimpanan bersama.
-
-```typescript
-updateTags()
-```
+Beberapa sintaks API memang disebutkan di dalam penjelasan, tetapi tidak disajikan sebagai contoh implementasi kode tersendiri. Oleh karena itu, bagian ini tidak diisi dengan lima contoh kode buatan agar tetap sesuai dengan sumber dokumentasi resmi.
 
 # **Security and Privacy**
 
@@ -267,7 +222,6 @@ Pembahasan lebih berfokus pada mekanisme pengelolaan cache, konsistensi data, ko
 # **Specifications**
 
 - **Framework:** Next.js.
-- **Versi dokumentasi:** Next.js 16.5.3.
 - **Bahasa pemrograman:** JavaScript dan TypeScript.
 - **Sistem rendering:** App Router dan Pages Router.
 - **Sistem cache:** Next.js Cache System.
@@ -315,4 +269,4 @@ Pembahasan lebih berfokus pada mekanisme pengelolaan cache, konsistensi data, ko
 
 # **Reference**
 
-Vercel. (2026, June 1). *How revalidation works in Next.js*. Next.js Documentation. [https://nextjs.org/docs/app/guides/how-revalidation-works](https://nextjs.org/docs/app/guides/how-revalidation-works?utm_source=chatgpt.com)
+Vercel. (n.d.). *How revalidation works*. Next.js Documentation. [https://nextjs.org/docs/app/guides/how-revalidation-works](https://nextjs.org/docs/app/guides/how-revalidation-works?utm_source=chatgpt.com)

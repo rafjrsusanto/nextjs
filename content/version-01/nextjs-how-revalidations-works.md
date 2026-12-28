@@ -1,5 +1,5 @@
 ---
-date: 2026-12-28T09:00:00+07:00
+date: 2026-12-28T13:42:00+07:00
 title: How Revalidation Works
 group: Next.js
 sorts: 43

@@ -62,8 +62,6 @@ Berikut adalah lima potongan kode yang diambil dari Custom Webpack Next.js
 
 ### **Code Snippet 1**
 
-Kode diambil langsung dari contoh dokumentasi untuk memasang webpack kustom dan menjalankan aplikasi menggunakan opsi `--custom-webpack`.
-
 ```
 pnpm add -D webpack@^5.98.0
 pnpm next dev --custom-webpack
@@ -72,41 +70,32 @@ pnpm next build --custom-webpack
 
 ### **Code Snippet 2**
 
-Menyesuaikan perintah instalasi pada dokumentasi dengan menggunakan npm untuk memasang webpack kustom dan menjalankan aplikasi dalam mode pengembangan.
-
 ```
-npm install -D webpack@^5.98.0
-npm run dev -- --custom-webpack
+pnpm add -D webpack@5.111.0
+pnpm next dev --custom-webpack
+pnpm next build --custom-webpack
 ```
 
 ### **Code Snippet 3**
 
-Menyesuaikan perintah instalasi pada dokumentasi dengan menggunakan Yarn untuk memasang webpack kustom dan menjalankan proses pembangunan aplikasi.
-
 ```
-yarn add -D webpack@^5.98.0
-yarn next build --custom-webpack
+pnpm add -D webpack@^5.98.0
+pnpm next dev --custom-webpack
 ```
 
 ### **Code Snippet 4**
 
-Kode diambil langsung dari contoh konfigurasi `pnpm-workspace.yaml` pada dokumentasi untuk menambahkan webpack ke dalam `hoistPattern`.
-
 ```
-hoistPattern:
-  - '*eslint*' # Contoh pola yang sudah ada; tetap gunakan pola milikmu.
-  - webpack
+pnpm add -D webpack@^5.98.0
+pnpm next build --custom-webpack
 ```
 
 ### **Code Snippet 5**
-
-Menyesuaikan konfigurasi `hoistPattern` pada dokumentasi dengan menggunakan pola hoisting yang berbeda untuk menambahkan webpack bersama paket ESLint.
 
 ```
 hoistPattern:
   - '*eslint*'
   - webpack
-  - '*prettier*'
 ```
 
 ## **Security and Privacy**

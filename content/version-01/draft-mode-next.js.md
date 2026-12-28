@@ -1,4 +1,12 @@
-# Draft Mode / Next.Js
+---
+date: 2026-12-28T09:00:00+07:00
+title: Draft Mode
+group: Next.js
+sorts: 40
+terms: programming
+owner: Rafli Fajri Susanto - 1251170116
+description: Dokumentasi mengenai penggunaan Draft Mode pada Next.js yang membahas pengaktifan mode pratinjau konten, pembuatan Route Handler, pengamanan akses menggunakan secret token, penampilan konten draf terbaru, indikator pratinjau, serta penggunaan Draft Mode dengan Cache Components dan endpoint CMS terpisah.
+---
 
 ## **General**
 

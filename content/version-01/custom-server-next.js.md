@@ -62,9 +62,12 @@ Fungsi `next` menerima beberapa atribut konfigurasi sebagai berikut.
 
 Berikut adalah lima potongan kode yang diambil dari dokumentasi Custom Server Next.js.
 
-### code snipet 1. Mengimpor Modul dan Menyiapkan Aplikasi
+### code snipet 1 
 
-```typescript
+Kode diambil langsung dari contoh `server.ts` pada dokumentasi tanpa perubahan.
+
+```
+typescript
 import { createServer } from 'http'
 import next from 'next'
 
@@ -72,47 +75,147 @@ const port = parseInt(process.env.PORT || '3000', 10)
 const dev = process.env.NODE_ENV !== 'production'
 const app = next({ dev })
 const handle = app.getRequestHandler()
-```
 
-### code snipet 2. Membuat dan Menjalankan Server
-
-```typescript
 app.prepare().then(() => {
   createServer((req, res) => {
     handle(req, res)
   }).listen(port)
+
+  console.log(
+    `> Server listening at http://localhost:${port} as ${
+      dev ? 'development' : process.env.NODE_ENV
+    }`
+  )
 })
 ```
 
-### code snipet 3. Mengatur Informasi Server
+### code snipet 2 
 
-```typescript
-console.log(
-  `> Server listening at http://localhost:${port} as ${
-    dev ? 'development' : process.env.NODE_ENV
-  }`
-)
+Menyesuaikan contoh utama dengan menambahkan pengaturan header `Set-Cookie` sebelum permintaan diteruskan ke Next.js.
+
+```
+typescript
+import { createServer } from 'http'
+import next from 'next'
+
+const port = parseInt(process.env.PORT || '3000', 10)
+const dev = process.env.NODE_ENV !== 'production'
+const app = next({ dev })
+const handle = app.getRequestHandler()
+
+app.prepare().then(() => {
+  createServer(async (req, res) => {
+    res.setHeader(
+      'Set-Cookie',
+      'sessionId=abc123; Max-Age=2592000'
+    )
+
+    await handle(req, res)
+  }).listen(port)
+
+  console.log(
+    `> Server listening at http://localhost:${port} as ${
+      dev ? 'development' : process.env.NODE_ENV
+    }`
+  )
+})
 ```
 
-### code snipet 4. Mengatur Header Respons
+### code snipet 3  
 
-```typescript
-res.setHeader('Set-Cookie', 'sessionId=abc123; Max-Age=2592000')
+Menyesuaikan fungsi `next()` dengan menambahkan opsi `dir` untuk menentukan lokasi proyek Next.js.
 
-await handle(req, res)
+```
+typescript
+import { createServer } from 'http'
+import next from 'next'
+
+const port = parseInt(process.env.PORT || '3000', 10)
+const dev = process.env.NODE_ENV !== 'production'
+const app = next({
+  dev,
+  dir: './my-project'
+})
+const handle = app.getRequestHandler()
+
+app.prepare().then(() => {
+  createServer((req, res) => {
+    handle(req, res)
+  }).listen(port)
+
+  console.log(
+    `> Server listening at http://localhost:${port} as ${
+      dev ? 'development' : process.env.NODE_ENV
+    }`
+  )
+})
 ```
 
-### code snipet 5. Mengatur Script untuk Menjalankan Custom Server
+### code snipet 4 
 
-```json
-{
-  "scripts": {
-    "dev": "node server.js",
-    "build": "next build",
-    "start": "NODE_ENV=production node server.js"
-  }
-}
+Menyesuaikan fungsi `next()` dengan opsi `hostname` dan `port` untuk menentukan alamat host dan port server.
+
 ```
+typescript
+import { createServer } from 'http'
+import next from 'next'
+
+const hostname = 'localhost'
+const port = 3000
+const dev = process.env.NODE_ENV !== 'production'
+
+const app = next({
+  dev,
+  hostname,
+  port
+})
+const handle = app.getRequestHandler()
+
+app.prepare().then(() => {
+  createServer((req, res) => {
+    handle(req, res)
+  }).listen(port, hostname)
+
+  console.log(
+    `> Server listening at http://${hostname}:${port} as ${
+      dev ? 'development' : process.env.NODE_ENV
+    }`
+  )
+})
+```
+
+### code snipet 5
+
+Menyesuaikan fungsi `next()` dengan menambahkan opsi `webpack` untuk mengaktifkan penggunaan Webpack.
+
+```
+typescript
+import { createServer } from 'http'
+import next from 'next'
+
+const port = parseInt(process.env.PORT || '3000', 10)
+const dev = process.env.NODE_ENV !== 'production'
+
+const app = next({
+  dev,
+  webpack: true
+})
+const handle = app.getRequestHandler()
+
+app.prepare().then(() => {
+  createServer((req, res) => {
+    handle(req, res)
+  }).listen(port)
+
+  console.log(
+    `> Server listening at http://localhost:${port} as ${
+      dev ? 'development' : process.env.NODE_ENV
+    }`
+  )
+})
+```
+
+Sumber kode dan opsi konfigurasi: [Next.js – Custom Server](https://nextjs.org/docs/app/guides/custom-server?utm_source=chatgpt.com).
 
 ## Security and Privacy
 
